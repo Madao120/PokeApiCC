@@ -15,6 +15,9 @@ btn.addEventListener("click", () => {
   fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon}`)
     .then((response) => response.json())
     .then((data) => {
+      document.getElementById("article").style.display = "block";
+      document.getElementById("aside").style.display = "block";
+
       //Estadísticas
       const stats = data.stats;
       stats.forEach((stat) => {

@@ -3,6 +3,7 @@ body {
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center;
+  background-attachment: fixed;
   margin: 0;
   padding: 0;
 }
@@ -88,6 +89,7 @@ header {
 }
 
 article {
+  display: none;
   width: auto;
   grid-area: article;
   padding: 5%;
@@ -99,7 +101,7 @@ article {
 }
 
 aside {
-  display: flex;
+  display: none;
   grid-area: aside;
   padding: 10%;
   margin: 5%;
