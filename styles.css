@@ -20,6 +20,7 @@ body {
   font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
 }
 
+/*Todo el header, con el título y buscador */
 header {
   background-image: url("header1_botones.png");
   background-repeat: no-repeat;
@@ -35,6 +36,8 @@ header {
   border-style: solid;
   border-width: 15px;
   padding-bottom: 10px;
+  border-top-left-radius: 30%;
+  border-top-right-radius: 30%;
 }
 
 #titulo {
@@ -45,6 +48,7 @@ header {
   background-repeat: no-repeat;
   background-position: left top;
   background-size: 250px;
+  color: rgb(222, 222, 222);
 }
 
 #titulo h1 {
@@ -72,6 +76,8 @@ header {
   height: 50px;
 }
 
+
+/*el contenedor con el article y aside */
 #main {
   border-color: black;
   border-left-style: solid;
@@ -88,6 +94,7 @@ header {
   grid-template-areas: "article article aside";
 }
 
+/* Descripción y Audio del pokemon*/
 article {
   width: auto;
   grid-area: article;
@@ -98,6 +105,8 @@ article {
   border-color: black;
   border-style: solid;
 }
+
+/*Bloque lateral que es una tabla con datos*/
 
 aside {
   grid-area: aside;
@@ -120,9 +129,9 @@ aside ul {
   background-color: rgb(97, 210, 245);
 }
 
-#abilities {
-  display: flex;
-  flex-direction: column;   
+#habilidades{
+  padding-left: 0px;
+  list-style: none;
 }
 
 .stats {
@@ -147,8 +156,17 @@ footer {
   border-color: black(163, 0, 0);
   border-style: solid;
   border-width: 15px;
+  border-bottom-left-radius: 10%;
+  border-bottom-right-radius: 10%;
+
 }
 
+footer p{
+    color: rgb(222, 222, 222);
+}
+
+
+/* */
 .backDefault {
   background-color: rgb(204, 69, 69);
 }
