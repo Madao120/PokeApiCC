@@ -120,6 +120,11 @@ aside ul {
   background-color: rgb(97, 210, 245);
 }
 
+#abilities {
+  display: flex;
+  flex-direction: column;   
+}
+
 .stats {
   text-align: left;
   padding-left: 10px;

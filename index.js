@@ -15,10 +15,10 @@ btn.addEventListener("click", () => {
   fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon}`)
     .then((response) => response.json())
     .then((data) => {
-      document.getElementById("article").style.display = "block";
-      document.getElementById("aside").style.display = "block";
+
 
       //Estadísticas
+      statsList.innerHTML = "";
       const stats = data.stats;
       stats.forEach((stat) => {
         const statLi = document.createElement("li");
@@ -35,6 +35,16 @@ btn.addEventListener("click", () => {
       //Ruido
       const sonido1 = data.cries.latest;
       ruido1.src = sonido1;
+
+      // Habilidades
+      const abilitiesContainer = document.getElementById("habilidades");
+      abilitiesContainer.innerHTML = "";
+
+      data.abilities.forEach((ab) => {
+        const li = document.createElement("li");
+        li.textContent = ab.ability.name;
+        abilitiesContainer.appendChild(li);
+      });
 
       //Generacion
       function calcGen(numero) {
@@ -62,6 +72,45 @@ btn.addEventListener("click", () => {
         }
       }
       generacion.textContent = calcGen(data.id);
+
+      //Backgroud ----------------
+
+      const header = document.querySelector("header");
+      const footer = document.querySelector("footer");
+
+      // quitar todas las clases previas y poner backDefault
+      header.className = "backDefault";
+      footer.className = "backDefault";
+
+      // obtener primer tipo
+      const tipoPrincipal = data.types[0].type.name;
+
+      // mapear a tus clases CSS (porque en la API viene en inglés)
+      const mapTipos = {
+        water: "agua",
+        fire: "fuego",
+        grass: "planta",
+        normal: "normal",
+        steel: "acero",
+        poison: "veneno",
+        psychic: "psiquico",
+        fairy: "hada",
+        electric: "electrico",
+        ground: "tierra",
+        rock: "roca",
+        bug: "bicho",
+        dragon: "dragon",
+        ghost: "fantasma",
+        ice: "hielo",
+        fighting: "lucha",
+        dark: "siniestro",
+      };
+
+      if (mapTipos[tipoPrincipal]) {
+        header.classList.add(mapTipos[tipoPrincipal]);
+        footer.classList.add(mapTipos[tipoPrincipal]);
+      }
+
 
       // Descripción del Pokémon desde la poke api adicional
       fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemon}`)
@@ -95,7 +144,6 @@ btn.addEventListener("click", () => {
   console.error("Error al obtener los datos:", error);
   document.getElementById("descripciones").innerHTML =
     "<p style='color:red;'>Pokémon no encontrado. Intenta con otro nombre.</p>";
-  statsList.innerHTML = "";
   sprite1.src = "";
   sprite2.src = "";
   ruido1.src = "";
