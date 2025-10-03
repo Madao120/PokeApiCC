@@ -1,0 +1,146 @@
+body {
+  background-image: url("wallpaper.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: 80%;
+  justify-items: center;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  column-gap: 0px;
+  row-gap: 0px;
+  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+}
+
+header {
+  background-image: url("header1_botones.png");
+  background-repeat: no-repeat;
+  background-position: right top;
+  background-size: 350px;
+  width: 100%;
+  margin-top: 3em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  background-color: rgb(204, 69, 69);
+  border-color: black(163, 0, 0);
+  border-style: solid;
+  border-width: 15px;
+  padding-bottom: 10px;
+}
+
+#titulo {
+  width: 70%;
+  justify-content: center;
+  font-family: "Calibri";
+  background-image: url("header1_ball.png");
+  background-repeat: no-repeat;
+  background-position: left top;
+  background-size: 250px;
+}
+
+#titulo h1 {
+  margin-left: 350px;
+  font-size: 80px;
+}
+
+#buscador {
+  margin: auto;
+  padding: auto;
+  width: auto;
+  align-self: stretch;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+#pokemonInput {
+  width: 200px;
+  height: 50px;
+}
+#buscarBtn {
+  width: 80px;
+  height: 50px;
+}
+
+#main {
+  border-color: black;
+  border-left-style: solid;
+  border-right-style: solid;
+  border-width: 15px;
+  grid-area: main;
+  background-image: url("background3.avif");
+  width: 100%;
+  justify-items: center;
+  display: grid;
+  column-gap: 50px;
+  row-gap: 20px;
+  grid-template-columns: 35% 35% auto;
+  grid-template-areas: "article article aside";
+}
+
+article {
+  width: auto;
+  grid-area: article;
+  padding: 5%;
+  margin: 5%;
+  border-radius: 30px;
+  background-color: rgb(97, 210, 245);
+  border-color: black;
+  border-style: solid;
+}
+
+aside {
+  display: flex;
+  grid-area: aside;
+  padding: 10%;
+  margin: 5%;
+  justify-content: right;
+  border-radius: 30px;
+  background-color: rgb(97, 210, 245);
+  border-color: black;
+  border-style: solid;
+}
+
+aside table {
+  width: 100%;
+  background-color: rgb(97, 210, 245);
+}
+
+aside ul {
+  list-style: none;
+  background-color: rgb(97, 210, 245);
+}
+
+.stats {
+  text-align: left;
+  padding-left: 10px;
+  padding-right: 20px;
+}
+
+aside table tr th {
+  background-color: rgb(97, 210, 245);
+  border-bottom-color: black;
+  border-bottom-style: ridge;
+}
+
+footer {
+  width: 100%;
+  grid-area: footer;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: rgb(204, 69, 69);
+  border-color: black(163, 0, 0);
+  border-style: solid;
+  border-width: 15px;
+}
