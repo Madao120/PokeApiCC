@@ -78,7 +78,7 @@ header {
   border-right-style: solid;
   border-width: 15px;
   grid-area: main;
-  background-image: url("background3.avif");
+  background-image: url("backgroundMain.jpg");
   width: 100%;
   justify-items: center;
   display: grid;
@@ -89,7 +89,6 @@ header {
 }
 
 article {
-  display: none;
   width: auto;
   grid-area: article;
   padding: 5%;
@@ -101,7 +100,6 @@ article {
 }
 
 aside {
-  display: none;
   grid-area: aside;
   padding: 10%;
   margin: 5%;
@@ -141,8 +139,79 @@ footer {
   flex-direction: row;
   justify-content: space-evenly;
   align-items: center;
-  background-color: rgb(204, 69, 69);
   border-color: black(163, 0, 0);
   border-style: solid;
   border-width: 15px;
+}
+
+.backDefault {
+  background-color: rgb(204, 69, 69);
+}
+
+.agua {
+  background-color: rgb(0, 0, 255);
+}
+
+.fuego {
+  background-color: rgb(255, 0, 0);
+}
+
+.planta {
+  background-color: rgb(0, 255, 0);
+}
+
+.normal {
+  background-color: rgb(192, 192, 192);
+}
+
+.acero {
+  background-color: rgb(128, 128, 128);
+}
+
+.veneno {
+  background-color: rgb(75, 0, 130);
+}
+
+.psiquico {
+  background-color: rgb(255, 20, 147);
+}
+
+.hada {
+  background-color: rgb(255, 182, 193);
+}
+
+.electrico {
+  background-color: rgb(255, 255, 0);
+}
+
+.tierra {
+  background-color: rgb(210, 105, 30);
+}
+
+.roca {
+  background-color: rgb(139, 69, 19);
+}
+
+.bicho {
+  background-color: rgb(255, 165, 0);
+}
+
+.dragon {
+  background-color: rgb(0, 0, 139);
+}
+
+.fantasma {
+  background-color: rgb(128, 0, 128);
+}
+
+.hielo {
+  background-color: rgb(0, 255, 255);
+}
+
+.lucha {
+  background-color: rgb(165, 42, 42);
+}
+
+.siniestro {
+  background-color: rgb(0, 0, 0);
 }
