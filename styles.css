@@ -94,6 +94,7 @@ header {
   row-gap: 20px;
   grid-template-columns: 35% 35% auto;
   grid-template-areas: "article article aside";
+  padding-bottom: 40px;
 }
 
 #main.visible {
@@ -262,7 +263,7 @@ footer p{
 #mensajeError{
   color: rgb(204, 69, 69);
   font-weight: bold;
-  font-size: 3em;
+  font-size: 80px;
   font-family: 'Courier New', monospace;
   text-align: center; 
   margin: 10px;

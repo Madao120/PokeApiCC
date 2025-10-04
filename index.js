@@ -20,6 +20,8 @@ btn.addEventListener("click", () => {
     .then((data) => {
 
 
+    document.getElementById("mensajeError").innerHTML = "";
+
       //Estadísticas  --------------------------------------------------------------------
       statsList.innerHTML = "";
       const stats = data.stats;
@@ -158,7 +160,7 @@ btn.addEventListener("click", () => {
     .catch((error) => {
       console.error("Error al obtener los datos:", error);
 
-      document.getElementById("contenedorMain").innerHTML =
+      document.getElementById("mensajeError").innerHTML =
         "<p id='mensajeError'>Pokémon no encontrado. <br> Por favor, reinicie la página y pruebe con otro nombre.</p>";
 
 
