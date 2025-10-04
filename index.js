@@ -161,7 +161,7 @@ btn.addEventListener("click", () => {
       console.error("Error al obtener los datos:", error);
 
       document.getElementById("mensajeError").innerHTML =
-        "<p id='mensajeError'>Pokémon no encontrado. <br> Por favor, reinicie la página y pruebe con otro nombre.</p>";
+        "<p id='mensajeError'>Pokémon no encontrado. <br> Por favor, pruebe con otro nombre.</p>";
 
 
       // resetear header/footer al estilo por defecto (recordé que const tiene alcance bloque, tengo que volver a declararlos)
