@@ -21,41 +21,46 @@
           <button id="buscarBtn">Buscar</button>
         </div>
       </header>
-      <div id="main">
-        <article>
-          <h2>Descripciones</h2>
-          <div id="descripciones"></div>
-          <audio controls id="ruido1"></audio>
-        </article>
-        <aside>
-          <table>
-            <tr>
-              <th>
-                <img id="sprite1" alt="sprite del pokemon" />
-                <img id="sprite2" alt="sprite de espalda del pokemon" />
-              </th>
-            </tr>
-            <tr>
-              <th class="stats">
-                <ul id="stats"></ul>
-              </th>
-            </tr>
-            <tr>
-              <th>
-                <p>Habilidad</p>
-                <ul id="habilidades">
+      <div id="contenedorMain">
+        <div id="main">
+          <article>
+            <h2>Descripciones</h2>
+            <div id="descripciones"></div>
+            <br>
+            <h2>Audio del Pokemon:</h2>
+            <audio controls id="ruido1"></audio>
+          </article>
+          <aside>
+            <table>
+              <tr>
+                <th>
+                  <img id="sprite1" alt="sprite del pokemon" />
+                  <img id="sprite2" alt="sprite de espalda del pokemon" />
+                </th>
+              </tr>
+              <tr>
+                <th class="stats">
+                  <p class="tituloAside">Estadísticas</p>
+                  <ul id="stats"></ul>
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <p class="tituloAside">Habilidad</p>
+                  <ul id="habilidades">
 
-                </ul>
-              </th>
-            </tr>
-            <tr>
-              <th>
-                <p>Generation</p>
-                <p id="generacion"></p>
-              </th>
-            </tr>
-          </table>
-        </aside>
+                  </ul>
+                </th>
+              </tr>
+              <tr>
+                <th>
+                  <p class="tituloAside">Generation</p>
+                  <p id="generacion"></p>
+                </th>
+              </tr>
+            </table>
+          </aside>
+        </div>
       </div>
       <footer id="footer" class="backDefault">
         <p>Poke Api</p>

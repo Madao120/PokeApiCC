@@ -1,3 +1,5 @@
+//He realizado muchos añadidos al programa, pero le indicaré con ------ aquellos que eran obligatorios
+
 const statsList = document.getElementById("stats");
 const sprite1 = document.getElementById("sprite1");
 const sprite2 = document.getElementById("sprite2");
@@ -10,6 +12,7 @@ const btn = document.getElementById("buscarBtn");
 const limpiar = () => {
   statsList.innerHTML = "";
 };
+
 btn.addEventListener("click", () => {
   const pokemon = input.value.trim().toLowerCase();
   fetch(`https://pokeapi.co/api/v2/pokemon/${pokemon}`)
@@ -17,7 +20,7 @@ btn.addEventListener("click", () => {
     .then((data) => {
 
 
-      //Estadísticas
+      //Estadísticas  --------------------------------------------------------------------
       statsList.innerHTML = "";
       const stats = data.stats;
       stats.forEach((stat) => {
@@ -26,14 +29,18 @@ btn.addEventListener("click", () => {
         statsList.appendChild(statLi);
       });
 
-      // Sprites
+      // Sprites  ------------------------------------------------------------------------
+      sprite1.src = "";
+      sprite2.src = "";
       const imagen = data.sprites.front_default;
       const imagen2 = data.sprites.back_default;
       sprite1.src = imagen;
       sprite2.src = imagen2;
 
-      //Ruido
+      //Ruido    ------------------------------------------------------------------------
       const sonido1 = data.cries.latest;
+
+      ruido1.innerHTML = "";
       ruido1.src = sonido1;
 
       // Habilidades
@@ -71,21 +78,23 @@ btn.addEventListener("click", () => {
           return "no se ha encontrado la generación";
         }
       }
+
+      generacion.textContent = "";
       generacion.textContent = calcGen(data.id);
 
-      //Backgroud ----------------
+      //BACKGROUND personalizado por tipos
 
       const header = document.querySelector("header");
       const footer = document.querySelector("footer");
 
-      // quitar todas las clases previas y poner backDefault
+      //Quitar clases previas y poner backDefault
       header.className = "backDefault";
       footer.className = "backDefault";
 
-      // obtener primer tipo
+      //Obtener el primer tipo del pokemon
       const tipoPrincipal = data.types[0].type.name;
 
-      // mapear a tus clases CSS (porque en la API viene en inglés)
+      //Hacemos que los tipos en ingles pasen al nombre de mis clases (aqui ,me ayudó chat gpt, tremenda idea no se me había ocurrido)
       const mapTipos = {
         water: "agua",
         fire: "fuego",
@@ -106,13 +115,16 @@ btn.addEventListener("click", () => {
         dark: "siniestro",
       };
 
+      // Añadimos la clase según el nombre si lo ha encontrado
       if (mapTipos[tipoPrincipal]) {
         header.classList.add(mapTipos[tipoPrincipal]);
         footer.classList.add(mapTipos[tipoPrincipal]);
       }
 
+      document.getElementById("main").classList.add("visible");
 
-      // Descripción del Pokémon desde la poke api adicional
+
+      // Descripción del Pokémon desde la poke api adicional 
       fetch(`https://pokeapi.co/api/v2/pokemon-species/${pokemon}`)
         .then((resp) => resp.json())
         .then((speciesData) => {
@@ -126,7 +138,7 @@ btn.addEventListener("click", () => {
           // Limpiamos por si ya había algo
           descContainer.innerHTML = "";
 
-          //Pasar el título a Mayçusculas
+          // Pasar el título a Mayçusculas
           function capitalizar(str) {
             return str.charAt(0).toUpperCase() + str.slice(1);
           }
@@ -140,12 +152,23 @@ btn.addEventListener("click", () => {
           });
         });
     })
-    .catch((error) => console.error("Error al obtener los datos:", error));
-  console.error("Error al obtener los datos:", error);
-  document.getElementById("descripciones").innerHTML =
-    "<p style='color:red;'>Pokémon no encontrado. Intenta con otro nombre.</p>";
-  sprite1.src = "";
-  sprite2.src = "";
-  ruido1.src = "";
-  generacion.textContent = "";
+
+    /*error en caso de no obtener la api, pero tengo que reiniciar para que se refresque,  --------------------------------------------
+    pero se tiene que reiniciar la página para que se pueda volver a buscar, no conseguí que el programa hiciera eso -----------------*/
+    .catch((error) => {
+      console.error("Error al obtener los datos:", error);
+
+      document.getElementById("contenedorMain").innerHTML =
+        "<p id='mensajeError'>Pokémon no encontrado. <br> Por favor, reinicie la página y pruebe con otro nombre.</p>";
+
+
+      // resetear header/footer al estilo por defecto (recordé que const tiene alcance bloque, tengo que volver a declararlos)
+      const header = document.querySelector("header");
+      const footer = document.querySelector("footer");
+      header.className = "backDefault";
+      footer.className = "backDefault";
+
+      // ocultar el main si hay error
+      document.getElementById("main").classList.remove("visible");
+    });
 });

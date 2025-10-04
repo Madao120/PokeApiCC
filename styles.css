@@ -17,7 +17,7 @@ body {
   flex-direction: column;
   column-gap: 0px;
   row-gap: 0px;
-  font-family: Cambria, Cochin, Georgia, Times, "Times New Roman", serif;
+  font-family: Calibri, Cochin, Georgia, Times, "Times New Roman", serif;
 }
 
 /*Todo el header, con el título y buscador */
@@ -77,22 +77,29 @@ header {
 }
 
 
-/*el contenedor con el article y aside */
-#main {
+/*el contenedor del main que este contiene el article y aside */
+#contenedorMain{
+  width: 100%;
   border-color: black;
   border-left-style: solid;
   border-right-style: solid;
   border-width: 15px;
-  grid-area: main;
   background-image: url("backgroundMain.jpg");
-  width: 100%;
+}
+
+#main {
   justify-items: center;
-  display: grid;
+  display: none;
   column-gap: 50px;
   row-gap: 20px;
   grid-template-columns: 35% 35% auto;
   grid-template-areas: "article article aside";
 }
+
+#main.visible {
+  display: grid;
+}
+
 
 /* Descripción y Audio del pokemon*/
 article {
@@ -124,6 +131,15 @@ aside table {
   background-color: rgb(97, 210, 245);
 }
 
+.tituloAside {
+  text-align: center;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
 aside ul {
   list-style: none;
   background-color: rgb(97, 210, 245);
@@ -151,7 +167,7 @@ footer {
   grid-area: footer;
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
+  justify-content: space-between;
   align-items: center;
   border-color: black(163, 0, 0);
   border-style: solid;
@@ -162,7 +178,9 @@ footer {
 }
 
 footer p{
-    color: rgb(222, 222, 222);
+  margin: 10px;
+  padding: 10px;
+  color: rgb(222, 222, 222);
 }
 
 
@@ -172,7 +190,7 @@ footer p{
 }
 
 .agua {
-  background-color: rgb(0, 0, 255);
+  background-color: rgb(0, 123, 255);
 }
 
 .fuego {
@@ -180,7 +198,7 @@ footer p{
 }
 
 .planta {
-  background-color: rgb(0, 255, 0);
+  background-color: rgb(0, 161, 0);
 }
 
 .normal {
@@ -216,7 +234,7 @@ footer p{
 }
 
 .bicho {
-  background-color: rgb(255, 165, 0);
+  background-color: rgb(122, 163, 55);
 }
 
 .dragon {
@@ -237,4 +255,16 @@ footer p{
 
 .siniestro {
   background-color: rgb(0, 0, 0);
+}
+
+/*Mensaje de error en caso de que nada se ejecute */
+
+#mensajeError{
+  color: rgb(204, 69, 69);
+  font-weight: bold;
+  font-size: 3em;
+  font-family: 'Courier New', monospace;
+  text-align: center; 
+  margin: 10px;
+  padding: 10px;
 }
